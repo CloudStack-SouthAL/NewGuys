@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spark Job Runner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="grid-overlay"></div>
+
+    <main class="app">
+
+        <header class="app__header">
+            <div class="header__badge">CLUSTER // ONLINE</div>
+            <h1 class="header__title">SPARK<br>RUNNER</h1>
+            <p class="header__sub">Distributed job execution interface</p>
+            <a href="http://localhost:3000/d/adwkdkr/new-dashboard?orgId=1&from=2026-04-23T22:15:27.927Z&to=2026-04-23T22:16:23.000Z&timezone=browser" target="_blank" class="viz-btn">VISUALIZATION ↗</a>
+        </header>
+
+        <section class="job-panel">
+            <div class="job-panel__selector">
+                <label class="field-label">SELECT JOB</label>
+                <div class="select-wrapper">
+                    <select id="jobSelect" class="job-select">
+                        <option value="">-- choose a job --</option>
+                        <option value="simplebench">SimpleBench</option>
+                        <option value="terasort">Terasort</option>
+                        <option value="random_forest">Random Forest</option>
+                        <option value="wordcount">Word Count</option>
+                    </select>
+                    <span class="select-arrow">▾</span>
+                </div>
+            </div>
+
+            <div class="job-panel__meta" id="jobMeta">
+                <div class="meta-item">
+                    <span class="meta-label">EXECUTOR</span>
+                    <span class="meta-value" id="metaExecutor">—</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">OUTPUT</span>
+                    <span class="meta-value" id="metaOutput">—</span>
+                </div>
+                <div class="meta-item">
+                    <span class="meta-label">EST. DURATION</span>
+                    <span class="meta-value" id="metaDuration">—</span>
+                </div>
+            </div>
+
+            <button id="runBtn" class="run-btn" disabled>
+                <span class="run-btn__text">EXECUTE JOB</span>
+                <span class="run-btn__icon">▶</span>
+            </button>
+        </section>
+
+        <section class="status-panel" id="statusPanel">
+            <div class="status-panel__header">
+                <span class="field-label">JOB STATUS</span>
+                <span class="status-indicator" id="statusIndicator"></span>
+            </div>
+
+            <div class="status-panel__state" id="statusState">
+                <span class="state-idle">AWAITING JOB SELECTION</span>
+            </div>
+
+            <div class="progress-bar-wrap" id="progressWrap" style="display:none">
+                <div class="progress-bar">
+                    <div class="progress-bar__fill" id="progressFill"></div>
+                </div>
+                <span class="progress-label" id="progressLabel">INITIALIZING...</span>
+            </div>
+
+            <div class="log-panel" id="logPanel" style="display:none">
+                <div class="log-panel__header">
+                    <span class="field-label">OUTPUT LOG</span>
+                    <button class="log-clear-btn" id="logClearBtn">CLEAR</button>
+                </div>
+                <div class="log-panel__body" id="logBody"></div>
+            </div>
+        </section>
+
+        <section class="history-panel">
+            <div class="history-panel__header">
+                <span class="field-label">RECENT RUNS</span>
+                <button class="refresh-btn" id="refreshHistoryBtn">↻ REFRESH</button>
+            </div>
+            <div class="history-list" id="historyList">
+                <div class="history-empty">No recent runs found</div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Models -->
+    <script src="js/models/JobModel.js"></script>
+
+    <!-- Views -->
+    <script src="js/views/StatusView.js"></script>
+    <script src="js/views/HistoryView.js"></script>
+    <script src="js/views/JobSelectorView.js"></script>
+
+    <!-- Controllers -->
+    <script src="js/controllers/AppController.js"></script>
+
+    <!-- Boot -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const app = new AppController();
+            app.init();
+        });
+    </script>
+
+</body>
+</html>
