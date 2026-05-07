@@ -1,0 +1,11 @@
+*
+!.gitignore
+!app.py
+!import.py
+!validate.py
+!spark_jobs/
+!spark_jobs/**
+!spark-runner/
+!spark-runner/**
+!Desktop/spark-runner/
+!Desktop/spark-runner/**
